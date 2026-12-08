@@ -7,14 +7,16 @@ require 'opal/sprockets'
 # end
 
 class Kame::Remocon::Server < Sinatra::Base
+  # Opal >= 1.1 freezes Opal.paths once it is read, so register paths first.
+  # The opal dir must come before the gem's lib dir so "application" resolves here.
+  Opal.append_path File.expand_path("../opal", __FILE__)
+  Opal.use_gem 'hyalite'
+  Opal.use_gem "opal-drb"
+  Opal.use_gem 'kame-remocon'
+
   OPAL = Opal::Sprockets::Server.new do |server|
-    server.append_path File.expand_path("../opal", __FILE__)
     server.append_path File.expand_path("../../../assets", __FILE__)
     #server.append_path File.expand_path("../../../", __FILE__)
-    Opal.use_gem 'hyalite'
-    Opal.use_gem "opal-drb"
-    Opal.use_gem 'kame-remocon'
-    Opal.paths.each {|path| server.append_path path }
 
     server.main = 'application'
   end

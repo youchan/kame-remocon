@@ -23,18 +23,24 @@ Gem::Specification.new do |spec|
   spec.files = Dir["lib/**/*"]
   spec.require_paths = ["lib"]
 
-  spec.add_dependency "opal", "~> 1.0"
-  spec.add_dependency "opal-sprockets", "~> 0.4.3"
+  spec.add_dependency "opal", "~> 1.8"
+  spec.add_dependency "opal-sprockets", "~> 1.0"
   spec.add_dependency "sinatra", "~> 2.0"
   spec.add_dependency "thin", "~> 1.7"
+  spec.add_dependency "rackup"
   spec.add_dependency "hyalite", "~> 0.3"
+  spec.add_dependency "drb", "~> 2.2"
+  spec.add_dependency "ostruct"
+  spec.add_dependency "racc"
   spec.add_dependency "rake", "~> 12.3"
   spec.add_dependency "haml", "~> 5.0"
-  spec.add_dependency "sass", "~> 3.7"
-  spec.add_dependency "opal-drb", "~> 0.4"
+  spec.add_dependency "opal-drb", "~> 0.5"
   spec.add_dependency "drb-websocket", "~> 0.5"
+  # drb-websocket 0.5.1 expects binary messages as Arrays (changed to String in faye-websocket 0.12)
+  spec.add_dependency "faye-websocket", "< 0.12"
   spec.add_dependency "launchy", "~> 2.4"
 
-  spec.add_development_dependency "bundler", "~> 2.0"
+  spec.add_development_dependency "bundler", "~> 4.0"
   spec.add_development_dependency "rake", "~> 12.3"
+  spec.add_development_dependency "irb"
 end
